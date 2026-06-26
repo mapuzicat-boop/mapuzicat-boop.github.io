@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="石承可的互動式個人電子名片，支援繁體中文與英文切換、深淺色主題與動態資料呈現。">
+  <title>石承可 | 個人電子名片</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header" data-animate="drop">
+    <a class="brand" href="#top" aria-label="返回首頁">
+      <span class="brand-mark">SC</span>
+      <span data-i18n="brandName">石承可</span>
+    </a>
+    <nav class="nav-links" aria-label="主要導覽">
+      <a href="#about" data-i18n="navAbout">關於</a>
+      <a href="#story" data-i18n="navStory">故事</a>
+      <a href="#contact" data-i18n="navContact">聯絡</a>
+    </nav>
+    <div class="header-actions">
+      <button class="pill-button" id="language-toggle" type="button" aria-label="Switch language">
+        <span class="button-icon">文</span>
+        <span id="language-label">EN</span>
+      </button>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="切換深淺色主題">
+        <span class="sun" aria-hidden="true"></span>
+        <span class="moon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section-shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="heroEyebrow">吉他手 / 登山新手 / 獨角仙目擊者</p>
+        <h1 id="hero-title" data-i18n="heroTitle">石承可，把山風、和弦與奇怪見聞收進同一張名片。</h1>
+        <p class="hero-lede" data-i18n="heroLede">他是虛構但很會安排週末的人。平日研究聲音與介面，假日背著吉他去爬山，並堅稱自己曾看過一隻像掌心那麼大的獨角仙。</p>
+        <div class="hero-actions">
+          <a class="primary-button magnetic" href="#contact" data-i18n="heroCta">聯絡承可</a>
+          <a class="secondary-button magnetic" href="#story" data-i18n="heroAlt">查看故事</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="石承可的吉他與山林主視覺">
+        <div class="orbital orbital-one"></div>
+        <div class="orbital orbital-two"></div>
+        <div class="portrait-card">
+          <div class="portrait-glow"></div>
+          <div class="mountain-scene" role="img" aria-label="抽象山稜線、吉他與獨角仙剪影">
+            <span class="sun-disc"></span>
+            <span class="mountain mountain-back"></span>
+            <span class="mountain mountain-front"></span>
+            <span class="guitar-body"></span>
+            <span class="guitar-neck"></span>
+            <span class="guitar-string string-one"></span>
+            <span class="guitar-string string-two"></span>
+            <span class="beetle-body"></span>
+            <span class="beetle-horn"></span>
+          </div>
+          <div class="mini-dashboard">
+            <span data-i18n="heroMetricLabel">本月練習</span>
+            <strong>42</strong>
+            <small data-i18n="heroMetricSub">段山路與和弦進行</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="石承可亮點">
+      <div class="ticker-track">
+        <span data-i18n="tickerOne">指彈吉他</span>
+        <span data-i18n="tickerTwo">山徑筆記</span>
+        <span data-i18n="tickerThree">超大獨角仙事件</span>
+        <span data-i18n="tickerFour">露營咖啡</span>
+        <span data-i18n="tickerFive">聲音設計</span>
+        <span data-i18n="tickerOne">指彈吉他</span>
+        <span data-i18n="tickerTwo">山徑筆記</span>
+        <span data-i18n="tickerThree">超大獨角仙事件</span>
+      </div>
+    </section>
+
+    <section class="section-shell split-section" id="about">
+      <div>
+        <p class="eyebrow" data-i18n="aboutEyebrow">關於我</p>
+        <h2 data-i18n="aboutTitle">會把步道海拔、吉他調音與晚餐菜單都記進同一本筆記。</h2>
+      </div>
+      <div class="about-copy">
+        <p data-i18n="aboutBody">石承可是虛構的聲音體驗設計師，住在台北邊緣，最常出現在錄音室、登山口與咖啡店窗邊。他喜歡把日常收集成可分享的段落：一段和弦、一張路線圖、一個關於超大獨角仙的故事。</p>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <strong data-counter="128">0</strong>
+            <span data-i18n="statOne">首未公開 Demo</span>
+          </article>
+          <article class="stat-card">
+            <strong data-counter="39">0</strong>
+            <span data-i18n="statTwo">條登山路線</span>
+          </article>
+          <article class="stat-card">
+            <strong data-counter="1">0</strong>
+            <span data-i18n="statThree">次巨大獨角仙目擊</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell" id="story">
+      <div class="section-heading">
+        <p class="eyebrow" data-i18n="storyEyebrow">事蹟與故事</p>
+        <h2 data-i18n="storyTitle">履歷不一定要很嚴肅，有時候越奇怪越容易被記住。</h2>
+      </div>
+      <div class="timeline">
+        <article class="timeline-card">
+          <span class="year">2026</span>
+          <h3 data-i18n="storyOneTitle">山頂即興演奏計畫</h3>
+          <p data-i18n="storyOneBody">在虛構的「霧森稜線」完成 12 首清晨指彈，並把風聲、鞋底碎石聲混成一張環境 EP。</p>
+        </article>
+        <article class="timeline-card">
+          <span class="year">2025</span>
+          <h3 data-i18n="storyTwoTitle">超大獨角仙觀察報告</h3>
+          <p data-i18n="storyTwoBody">承可表示那隻獨角仙「真的很大」，大到同行朋友以為是登山吊飾。此事後來成為他的破冰話題。</p>
+        </article>
+        <article class="timeline-card">
+          <span class="year">2024</span>
+          <h3 data-i18n="storyThreeTitle">週末路線與和弦資料庫</h3>
+          <p data-i18n="storyThreeBody">整理 80 組適合不同天氣與心情的爬山歌單，從小雨慢走到大太陽攻頂都有對應節奏。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="feature-strip section-shell">
+      <article class="feature-panel">
+        <span class="feature-number">01</span>
+        <h3 data-i18n="featureOneTitle">山系節奏感</h3>
+        <p data-i18n="featureOneBody">用坡度決定節拍，用風景安排副歌，讓行程像一首有起伏的曲子。</p>
+      </article>
+      <article class="feature-panel">
+        <span class="feature-number">02</span>
+        <h3 data-i18n="featureTwoTitle">雙語即時切換</h3>
+        <p data-i18n="featureTwoBody">繁中與英文不用換頁，所有資料卡、標題與按鈕即刻更新。</p>
+      </article>
+      <article class="feature-panel">
+        <span class="feature-number">03</span>
+        <h3 data-i18n="featureThreeTitle">亮到眼花的動態</h3>
+        <p data-i18n="featureThreeBody">粒子、光圈、數字跳動、卡片進場與磁吸按鈕一起上場。</p>
+      </article>
+    </section>
+
+    <section class="section-shell contact-section" id="contact">
+      <div class="contact-copy">
+        <p class="eyebrow" data-i18n="contactEyebrow">聯絡我</p>
+        <h2 data-i18n="contactTitle">想約爬山、找人彈一段開場，或聽完整獨角仙事件，都可以來訊。</h2>
+        <p data-i18n="contactBody">目前開放聲音設計、活動配樂、登山路線企劃、品牌電子名片與奇妙故事交換。</p>
+      </div>
+      <div class="contact-card">
+        <a href="mailto:hello@shichengke.example">hello@shichengke.example</a>
+        <a href="tel:+886912345678">+886 912 345 678</a>
+        <div class="social-grid" aria-label="社群連結">
+          <a class="magnetic" href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
+          <a class="magnetic" href="https://www.youtube.com/" target="_blank" rel="noreferrer">YouTube</a>
+          <a class="magnetic" href="https://soundcloud.com/" target="_blank" rel="noreferrer">SoundCloud</a>
+          <a class="magnetic" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span data-i18n="footerText">© 2026 石承可。此網站與人物資料皆為示範用虛構內容。</span>
+    <a href="#top" data-i18n="backTop">回到頂端</a>
+  </footer>
+</body>
+</html>
